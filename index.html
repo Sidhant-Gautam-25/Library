@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Library</title>
+    <!-- Modern Typography: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container hidden">
+        <div id="toast-message" class="toast"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- ==============================================
+             1. LANDING PAGE (ROLE SELECTION)
+             ============================================== -->
+        <section id="landing-view" class="view active">
+            <div class="landing-content">
+                <div class="logo-area">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--primary-color)" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 19V6.2C4 5.07989 4 4.51984 4.21799 4.09202C4.40973 3.71569 4.71569 3.40973 5.09202 3.21799C5.51984 3 6.07989 3 7.2 3H16.8C17.9201 3 18.4802 3 18.908 3.21799C19.2843 3.40973 19.5903 3.71569 19.782 4.09202C20 4.51984 20 5.07989 20 6.2V17C20 18.8856 20 19.8284 19.4142 20.4142C18.8284 21 17.8856 21 16 21H8C5.79086 21 4 19.2091 4 17V19Z" stroke="var(--primary-color)" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M8 7H16M8 11H16M8 15H12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h1>Lumina <span>Library</span></h1>
+                </div>
+                <p class="subtitle">A modern, seamless library management experience.</p>
+                <div class="role-cards">
+                    <div class="role-card" onclick="app.navigateTo('admin-login-view')">
+                        <div class="card-icon">👑</div>
+                        <h3>Administrator</h3>
+                        <p>Manage books, track users, and oversee the library's operations.</p>
+                    </div>
+                    <div class="role-card" onclick="app.navigateTo('user-auth-view')">
+                        <div class="card-icon">👤</div>
+                        <h3>Library User</h3>
+                        <p>Browse books, borrow your favorites, and track your reading deadlines.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="landing-background">
+                <div class="blob shape-1"></div>
+                <div class="blob shape-2"></div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             2. ADMIN LOGIN PAGE
+             ============================================== -->
+        <section id="admin-login-view" class="view hidden">
+            <div class="auth-wrapper">
+                <button class="back-btn" onclick="app.navigateTo('landing-view')">← Back</button>
+                <div class="auth-box">
+                    <h2>Admin Portal</h2>
+                    <p>Sign in to manage the library.</p>
+                    <form id="admin-login-form" class="auth-form">
+                        <div class="input-group">
+                            <label for="admin-username">Username</label>
+                            <input type="text" id="admin-username" required placeholder="Enter admin username">
+                        </div>
+                        <div class="input-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" required placeholder="Enter admin password">
+                        </div>
+                        <button type="submit" class="primary-btn">Login as Admin</button>
+                    </form>
+                    <div class="hint">Use <code>admin</code> / <code>admin123</code></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             3. USER AUTHENTICATION PAGE (LOGIN / SIGNUP)
+             ============================================== -->
+        <section id="user-auth-view" class="view hidden">
+            <div class="auth-wrapper">
+                <button class="back-btn" onclick="app.navigateTo('landing-view')">← Back</button>
+                
+                <div class="auth-container glass-panel">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" id="tab-login" onclick="app.switchUserAuthTab('login')">Sign In</button>
+                        <button class="tab-btn" id="tab-signup" onclick="app.switchUserAuthTab('signup')">Sign Up</button>
+                    </div>
+
+                    <!-- User Login Form -->
+                    <div id="user-login-section" class="auth-section">
+                        <h2>Welcome Back</h2>
+                        <form id="user-login-form" class="auth-form">
+                            <div class="input-group">
+                                <label for="login-username">Username</label>
+                                <input type="text" id="login-username" required placeholder="Your username">
+                            </div>
+                            <div class="input-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required placeholder="Your password">
+                            </div>
+                            <button type="submit" class="primary-btn">Sign In</button>
+                        </form>
+                    </div>
+
+                    <!-- User Signup Form -->
+                    <div id="user-signup-section" class="auth-section hidden">
+                        <h2>Create Account</h2>
+                        <form id="user-signup-form" class="auth-form">
+                            <div class="input-group">
+                                <label for="signup-username">Choose Username</label>
+                                <input type="text" id="signup-username" required placeholder="E.g., booklover99">
+                            </div>
+                            <div class="input-group">
+                                <label for="signup-password">Choose Password</label>
+                                <input type="password" id="signup-password" required placeholder="Minimum 6 characters">
+                            </div>
+                            <button type="submit" class="primary-btn">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             4. ADMIN DASHBOARD
+             ============================================== -->
+        <section id="admin-dashboard-view" class="view hidden">
+            <div class="dashboard-layout">
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h2>Lumina <span>Admin</span></h2>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <button class="nav-btn active" onclick="app.switchAdminTab('dashboard')">Dashboard</button>
+                        <button class="nav-btn" onclick="app.switchAdminTab('books')">Manage Books</button>
+                        <button class="nav-btn" onclick="app.switchAdminTab('borrowed')">Borrowed Records</button>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <button class="logout-btn" onclick="app.logout()">Log Out</button>
+                    </div>
+                </aside>
+                <main class="dashboard-content">
+                    <header class="content-header">
+                        <h1 id="admin-page-title">Dashboard Overview</h1>
+                    </header>
+                    
+                    <div class="content-body">
+                        <!-- Admin Tab: Overview -->
+                        <div id="admin-tab-dashboard" class="admin-tab active">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <h3>Total Books</h3>
+                                    <div class="stat-number" id="stat-total-books">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Books Available</h3>
+                                    <div class="stat-number" id="stat-available-books">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Books Borrowed</h3>
+                                    <div class="stat-number" id="stat-borrowed-books">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Tab: Manage Books -->
+                        <div id="admin-tab-books" class="admin-tab hidden">
+                            <div class="action-bar">
+                                <div class="search-box">
+                                    <input type="text" id="admin-search-input" placeholder="Search books by title or author..." oninput="app.renderAdminBookList()">
+                                </div>
+                                <button class="primary-btn" onclick="app.showAddBookModal()">+ Add New Book</button>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-books-tbody">
+                                        <!-- Rendered by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Admin Tab: Borrowed Records -->
+                        <div id="admin-tab-borrowed" class="admin-tab hidden">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Book Title</th>
+                                            <th>User</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-borrowed-tbody">
+                                        <!-- Rendered by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             5. USER DASHBOARD
+             ============================================== -->
+        <section id="user-dashboard-view" class="view hidden">
+            <div class="dashboard-layout">
+                <aside class="sidebar user-sidebar">
+                    <div class="sidebar-header">
+                        <h2>Lumina <span>User</span></h2>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">👤</div>
+                        <h3 id="logged-in-username">Username</h3>
+                        <p>Library Member</p>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <button class="nav-btn active" onclick="app.switchUserTab('catalog')">Library Catalog</button>
+                        <button class="nav-btn" onclick="app.switchUserTab('my-books')">
+                            My Books
+                            <span class="badge" id="user-borrow-count">0</span>
+                        </button>
+                    </nav>
+                    <div class="borrow-limit-info">
+                        <p>Limit: <span id="user-limit-display">0/3</span> Books</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="limit-progress-bar"></div>
+                        </div>
+                    </div>
+                    <div class="sidebar-footer">
+                        <button class="logout-btn" onclick="app.logout()">Log Out</button>
+                    </div>
+                </aside>
+                <main class="dashboard-content">
+                    <header class="content-header">
+                        <h1 id="user-page-title">Library Catalog</h1>
+                        <div class="search-box">
+                            <input type="text" id="user-search-input" placeholder="Search by title or author..." oninput="app.renderUserCatalog()">
+                        </div>
+                    </header>
+                    
+                    <div class="content-body">
+                        <!-- User Tab: Catalog -->
+                        <div id="user-tab-catalog" class="user-tab active">
+                            <div class="filter-bar">
+                                <button class="filter-btn active" data-filter="all" onclick="app.setUserFilter('all', this)">All Books</button>
+                                <button class="filter-btn" data-filter="available" onclick="app.setUserFilter('available', this)">Available Only</button>
+                            </div>
+                            <div class="books-grid" id="user-catalog-grid">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- User Tab: My Books -->
+                        <div id="user-tab-my-books" class="user-tab hidden">
+                            <div class="books-grid" id="user-mybooks-grid">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Modals -->
+    <!-- Add/Edit Book Modal (Admin) -->
+    <div id="book-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Book</h2>
+                <button class="close-btn" onclick="app.closeModal('book-modal')">&times;</button>
+            </div>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                <div class="input-group">
+                    <label for="book-title">Book Title</label>
+                    <input type="text" id="book-title" required>
+                </div>
+                <div class="input-group">
+                    <label for="book-author">Author Name</label>
+                    <input type="text" id="book-author" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="app.closeModal('book-modal')">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Borrow Book Modal (User) -->
+    <div id="borrow-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Borrow Book</h2>
+                <button class="close-btn" onclick="app.closeModal('borrow-modal')">&times;</button>
+            </div>
+            <div class="borrow-details">
+                <h3 id="borrow-book-title">Book Title</h3>
+                <p id="borrow-book-author">Author</p>
+                <div class="input-group mt-1">
+                    <label for="borrow-date">Select Due Date</label>
+                    <input type="date" id="borrow-date" required>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" onclick="app.closeModal('borrow-modal')">Cancel</button>
+                <button class="primary-btn" onclick="app.confirmBorrow()">Confirm Borrow</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
